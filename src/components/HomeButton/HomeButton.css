@@ -5,6 +5,7 @@
 }
 
 @utility home-button {
-  @apply fixed bottom-5 right-5 bg-purple-900 text-white shadow-home-button rounded-full p-4 cursor-pointer
-  hover:transform hover:scale-110 transition-transform duration-500 z-50;
+  @apply fixed bottom-5 right-5 text-white shadow-home-button rounded-full p-4 cursor-pointer z-50
+  bg-gradient-to-br from-purple-700 to-fuchsia-700 hover:from-purple-600 hover:to-fuchsia-600
+  hover:transform hover:scale-110 transition-transform duration-500;
 }

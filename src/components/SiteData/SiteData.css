@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @utility site-data {
-  @apply flex justify-around gap-3 p-5 text-white mb-4 overflow-x-auto;
+  @apply flex justify-around gap-4 py-12 overflow-x-auto text-gray-800 dark:text-white;
 }
 
 @utility site-data-card {
-  @apply text-center rounded-lg p-4 min-w-52 shadow-lg bg-gray-800/60;
+  @apply text-center rounded-2xl p-6 min-w-52 shadow-lg border border-white/40 dark:border-white/10
+  bg-white/70 dark:bg-white/5 backdrop-blur-md;
 }
 
 @utility site-data-number {
-  @apply text-5xl font-bold;
+  @apply text-5xl font-extrabold leading-none;
 }
 
 @utility site-data-text {
-  @apply text-xl uppercase;
+  @apply text-xl uppercase opacity-80;
 }

@@ -23,6 +23,7 @@ const Footer = () => {
               <div className="footer-message">Bizning kurslarimiz sizga talabgir bo'lgan dasturlash
                 ko'nikmalarini yuqori darajada o'zlashtirishga ko'mak beradi.
               </div>
+              
             </div>
             <div className="footer-nav">
               <div className="footer-nav-section">

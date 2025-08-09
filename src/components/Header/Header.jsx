@@ -58,9 +58,16 @@ const Header = () => {
         {!userData && (
           <div className="auth flex gap-2">
             <Link to={"/signup"} className="auth-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 inline-block mr-1">
+                <path d="M16.5 3.75a4.5 4.5 0 0 1 4.5 4.5v.75h.75a.75.75 0 0 1 0 1.5H21v.75a.75.75 0 0 1-1.5 0V10.5h-.75a.75.75 0 0 1 0-1.5h.75V8.25a3 3 0 1 0-6 0v.75h.75a.75.75 0 0 1 0 1.5H13.5v.75a.75.75 0 0 1-1.5 0V10.5H11.25a.75.75 0 0 1 0-1.5H12V8.25a4.5 4.5 0 0 1 4.5-4.5Z" />
+                <path d="M2.25 12.75A3.75 3.75 0 0 1 6 9h6a3.75 3.75 0 0 1 3.75 3.75v.75h.75a.75.75 0 0 1 0 1.5H15.75v1.5a.75.75 0 0 1-1.5 0v-1.5h-7.5v1.5a.75.75 0 0 1-1.5 0v-1.5H3a.75.75 0 0 1 0-1.5h.75v-.75Z" />
+              </svg>
               Ro'yxatdan o'tish
             </Link>
             <Link to={"/login"} className="auth-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 inline-block mr-1">
+                <path fillRule="evenodd" d="M16.5 4.5A3 3 0 0 1 19.5 7.5v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3h9Zm-4.28 5.03a.75.75 0 0 0-1.06 1.06L12.44 12l-1.28 1.41a.75.75 0 0 0 1.06 1.06l2-2.25a.75.75 0 0 0 0-1.06l-2-2.25Z" clipRule="evenodd" />
+              </svg>
               Kirish
             </Link>
           </div>
@@ -121,6 +128,9 @@ const Header = () => {
           </p>
           {!userData && (
             <Link to="/signup" className="header-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 21 10.5m0 0-3.75 3.75M21 10.5H10.5m3.75 0a8.25 8.25 0 1 1-2.357-5.892" />
+              </svg>
               Boshlash
             </Link>
           )}

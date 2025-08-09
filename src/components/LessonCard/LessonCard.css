@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --bg-lesson-light: rgba(254, 252, 253, 0.6);
-  --bg-lesson-dark: rgba(9, 28, 50, 0.6);
+  --card-glass-light: rgba(255, 255, 255, 0.7);
+  --card-glass-dark: rgba(15, 36, 70, 0.6);
 }
 
 @utility lessonCard {
-  @apply bg-[var(--bg-lesson-light)] min-h-30 flex flex-col justify-center items-center rounded-xl p-2 shadow-md text-[#5D5D81] cursor-pointer
-  dark:bg-[var(--bg-lesson-dark)] dark:text-[#FEFCFD] hover:shadow-2xl relative;
+  @apply min-h-30 flex flex-col justify-center items-center rounded-2xl p-4 mb-3 cursor-pointer relative
+  shadow-lg border border-white/30 dark:border-white/10 bg-[var(--card-glass-light)] dark:bg-[var(--card-glass-dark)] backdrop-blur-md
+  text-gray-800 dark:text-gray-100 hover:shadow-2xl transition-transform duration-200 hover:-translate-y-0.5;
 }
 
 @utility lessonNumber {
-  @apply text-6xl font-bold w-full text-center;
+  @apply text-5xl font-extrabold w-full text-center bg-gradient-to-r from-blue-500 to-indigo-500 dark:from-amber-300 dark:to-pink-300
+  bg-clip-text text-transparent tracking-tight;
 }
 
 @utility lessonTitle {
-  @apply text-xl font-bold text-center lg:hidden px-3;
+  @apply text-base font-semibold text-center text-gray-600 dark:text-gray-300 lg:hidden px-3 mt-1;
 }
 
 @layer utilities {
@@ -23,10 +25,10 @@
     @apply block;
   }
   .lessonCard:hover .lessonNumber {
-     @apply lg:hidden;
-   }
+    @apply lg:hidden;
+  }
 }
 
 @utility isCompleted {
-  @apply text-green-600 absolute bottom-3 right-4;
+  @apply text-green-500 absolute bottom-3 right-4;
 }

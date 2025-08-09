@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import CodeMirror from '@uiw/react-codemirror';
 import {dracula} from '@uiw/codemirror-theme-dracula';
 import './CodingQuestion.css';
@@ -6,6 +6,8 @@ import {Link} from "react-router-dom";
 import {checkAnswer} from "../../utils/lesson-utils.jsx";
 import QuestionLoadingAnimation from "../QuestionLoadingAnimation/QuestionLoadingAnimation.jsx";
 import {getLanguageExtension} from "../../utils/lesson-utils.jsx";
+import correctSound from '../../assets/correct.mp3';
+import incorrectSound from '../../assets/incorrect.mp3';
 
 const CodingQuestion = ({question_data, id, isVip, courseId}) => {
   const [code, setCode] = useState('');
@@ -13,11 +15,23 @@ const CodingQuestion = ({question_data, id, isVip, courseId}) => {
   const [isDoneIncorrect, setIsDoneIncorrect] = useState(false);
   const [triesLeft, setTriesLeft] = useState(3);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasEdited, setHasEdited] = useState(false);
+
+  const audios = useMemo(() => ({
+    correct: new Audio(correctSound),
+    incorrect: new Audio(incorrectSound),
+  }), []);
 
   const handleCodeSubmit = () => {
     setIsLoading(true);
     checkAnswer(code, id).then((is_correct) => {
-      is_correct && setIsDoneCorrect(true);
+      if (is_correct) {
+        setIsDoneCorrect(true);
+        try { audios.correct.currentTime = 0; audios.correct.play(); } catch {}
+      } else {
+        try { audios.incorrect.currentTime = 0; audios.incorrect.play(); } catch {}
+        setTriesLeft((prev) => prev - 1);
+      }
     }).then(() => setIsLoading(false));
   };
 
@@ -43,7 +57,7 @@ const CodingQuestion = ({question_data, id, isVip, courseId}) => {
           height="400px"
           extensions={[getLanguageExtension(question_data.language)]}
           theme={dracula}
-          onChange={(value) => setCode(value)}
+          onChange={(value) => { setCode(value); setHasEdited(true); }}
           className="editor"
           basicSetup={{
             lineNumbers: true,
@@ -54,8 +68,10 @@ const CodingQuestion = ({question_data, id, isVip, courseId}) => {
           }}
         />
       </div>
-      <div className='btn' onClick={handleCodeSubmit}>
-        <button className="submit-question">Tekshirish</button>
+      <div className='btn'>
+        <button className="submit-question" onClick={handleCodeSubmit} disabled={isLoading || !hasEdited}>
+          {isLoading ? 'Tekshirilmoqda...' : 'Tekshirish'}
+        </button>
       </div>
       <div className="tries-left">
         {!isVip && Array.from({length: triesLeft}).map((_, index) => (

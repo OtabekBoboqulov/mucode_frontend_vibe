@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @utility footer {
-  @apply bg-[#FEFCFD] dark:bg-[#091C32];
+  @apply bg-gradient-to-b from-[#F7FAFF] to-[#FEFCFD] dark:from-[#0A1E36] dark:to-[#091C32];
 }
 
 @utility footer-container {
@@ -45,7 +45,7 @@
 }
 
 @utility footer-bottom {
-  @apply mt-16 border-t dark:border-gray-400/30 pt-8 sm:mt-20 lg:mt-24;
+  @apply mt-16 border-t border-gray-200/70 dark:border-gray-400/30 pt-8 sm:mt-20 lg:mt-24;
 }
 
 @utility copyright {

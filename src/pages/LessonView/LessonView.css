@@ -5,7 +5,7 @@
 }
 
 @utility lesson-view {
-  @apply min-h-screen bg-[#BFCDE0] w-full dark:bg-[#223C5B] px-5 md:px-40 py-5;
+  @apply min-h-screen w-full px-5 md:px-40 py-5 bg-gradient-to-b from-[#EAF2FB] to-[#BFCDE0] dark:from-[#0B1B2E] dark:to-[#223C5B];
 }
 
 @utility lesson-materials {
@@ -22,7 +22,8 @@
 }
 
 @utility next-lesson-btn {
-  @apply p-4 rounded-full shadow-next-button bg-[#3B3355] dark:bg-[#091B31] text-white m-4
+  @apply p-4 rounded-full shadow-next-button text-white m-4
+  bg-gradient-to-br from-[#3B3355] to-indigo-800 dark:from-[#091B31] dark:to-[#0F2646]
   hover:transform hover:scale-110 transition-transform duration-500 cursor-pointer;
 }
 

@@ -1,7 +1,9 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import './MultipleOptionsQuestion.css';
 import {checkAnswer} from "../../utils/lesson-utils.jsx";
 import QuestionLoadingAnimation from "../QuestionLoadingAnimation/QuestionLoadingAnimation.jsx";
+import correctSound from '../../assets/correct.mp3';
+import incorrectSound from '../../assets/incorrect.mp3';
 
 const MultipleChoiceQuestions = ({question_data, id, isVip}) => {
 
@@ -9,6 +11,12 @@ const MultipleChoiceQuestions = ({question_data, id, isVip}) => {
   const [isDoneIncorrect, setIsDoneIncorrect] = useState(false);
   const [triesLeft, setTriesLeft] = useState(question_data.options.length - 1);
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  const audios = useMemo(() => ({
+    correct: new Audio(correctSound),
+    incorrect: new Audio(incorrectSound),
+  }), []);
 
   const handleMultipleOptionsSubmit = (e) => {
     e.preventDefault();
@@ -19,7 +27,13 @@ const MultipleChoiceQuestions = ({question_data, id, isVip}) => {
     });
     setIsLoading(true);
     checkAnswer(answers, id).then((is_correct) => {
-      is_correct ? setIsDoneCorrect(true) : setTriesLeft(triesLeft - 1);
+      if (is_correct) {
+        setIsDoneCorrect(true);
+        try { audios.correct.currentTime = 0; audios.correct.play(); } catch {}
+      } else {
+        setTriesLeft(triesLeft - 1);
+        try { audios.incorrect.currentTime = 0; audios.incorrect.play(); } catch {}
+      }
       isVip && setTriesLeft(triesLeft + 1);
     }).then(() => setIsLoading(false));
   };
@@ -34,20 +48,33 @@ const MultipleChoiceQuestions = ({question_data, id, isVip}) => {
   }, [triesLeft]);
 
   return (
-    <div className="question-container">
+    <div className={`question-container ${isDoneIncorrect ? 'animate-shake' : ''}`}>
       <form onSubmit={handleMultipleOptionsSubmit}>
         <div className="question">{question_data.question}</div>
-        {question_data.options.map((option) => (
-          <div className="option">
+        {question_data.options.map((option, index) => (
+          <div className="option group">
             <label htmlFor={`${option.option.toLowerCase()}${option.id}`} className='option-text'>
-              <input type="checkbox" name={option.id} id={`${option.option.toLowerCase()}${option.id}`}
-                     value={option.is_correct} className='check-btn'/>
-              {option.option}
+              <input
+                type="checkbox"
+                name={option.id}
+                id={`${option.option.toLowerCase()}${option.id}`}
+                value={option.is_correct}
+                className='check-btn'
+                onChange={(e) => {
+                  setSelectedIds((prev) => (
+                    e.target.checked ? [...prev, option.id] : prev.filter((x) => x !== option.id)
+                  ));
+                }}
+              />
+              <span className="option-badge">{String.fromCharCode(65 + index)}</span>
+              <span className="option-desc">{option.option}</span>
             </label>
           </div>
         ))}
         <div className='btn'>
-          <button className="submit-question">Tekshirish</button>
+          <button className="submit-question" disabled={isLoading || selectedIds.length === 0}>
+            {isLoading ? 'Tekshirilmoqda...' : 'Tekshirish'}
+          </button>
         </div>
       </form>
       <div className="tries-left">

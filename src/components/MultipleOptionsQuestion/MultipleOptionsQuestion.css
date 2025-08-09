@@ -8,6 +8,22 @@
   .option:has(.check-btn:checked) {
     @apply bg-[#3B3355] text-white dark:bg-[#091C32];
   }
+  .option:hover {
+    @apply bg-[#4a4566] text-white dark:bg-[#0b2344];
+  }
+}
+
+@utility option-badge {
+  @apply inline-flex items-center justify-center w-6 h-6 text-xs font-bold rounded-full mr-3
+  bg-white/20 border border-white/30 backdrop-blur;
+}
+
+@utility option-desc {
+  @apply flex-1;
+}
+
+@utility option-text {
+  @apply w-full flex items-center cursor-pointer p-2 gap-2;
 }
 
 @utility btn {
@@ -15,5 +31,16 @@
 }
 
 @utility submit-question {
-  @apply font-bold p-2 bg-green-500 hover:bg-green-600 active:bg-green-800 rounded-xl cursor-pointer;
+  @apply font-bold p-2 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 active:from-emerald-700 active:to-green-800 rounded-xl cursor-pointer text-white;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@utility animate-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
 }

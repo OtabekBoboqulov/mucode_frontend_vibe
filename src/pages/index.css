@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @utility main {
-  @apply bg-[#BFCDE0] min-h-screen dark:bg-[#223C5B] pb-10;
+  @apply min-h-screen pb-10 bg-gradient-to-b from-[#EAF2FB] to-[#BFCDE0] dark:from-[#0B1B2E] dark:to-[#223C5B];
 }
 
 @utility delete-course-btn {

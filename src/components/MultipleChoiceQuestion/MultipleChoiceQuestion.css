@@ -6,8 +6,17 @@
 }
 
 @utility question-container {
-  @apply my-4 p-2 md:p-5 rounded-2xl bg-[var(--bg-light)] text-white dark:bg-[var(--bg-dark)] shadow-2xl relative
-  overflow-hidden;
+  @apply my-4 p-2 md:p-5 rounded-2xl text-white shadow-2xl relative overflow-hidden
+  bg-gradient-to-br from-[var(--bg-light)] to-indigo-900 dark:from-[var(--bg-dark)] dark:to-[#0F2646];
+}
+
+@utility option-badge {
+  @apply inline-flex items-center justify-center w-6 h-6 text-xs font-bold rounded-full mr-3
+  bg-white/20 border border-white/30 backdrop-blur;
+}
+
+@utility option-desc {
+  @apply flex-1;
 }
 
 @utility question {
@@ -15,11 +24,11 @@
 }
 
 @utility option {
-  @apply text-sm md:text-lg mx-2 border-[1px] rounded-xl my-1 bg-[#5D5D81] dark:bg-[#223C5B];
+  @apply text-sm md:text-lg mx-2 border-[1px] rounded-xl my-1 bg-[#5D5D81]/80 dark:bg-[#223C5B]/80 backdrop-blur;
 }
 
 @utility option-text {
-  @apply w-full flex items-center cursor-pointer p-2;
+  @apply w-full flex items-center cursor-pointer p-2 gap-2;
 }
 
 @utility radio-btn {
@@ -28,7 +37,11 @@
 
 @layer utilities {
   .option:has(.radio-btn:checked) {
-    @apply bg-[#3B3355] text-white dark:bg-[#091C32];
+    @apply bg-[#3B3355] text-white dark:bg-[#091C32] shadow-inner;
+  }
+
+  .group:hover .option-badge {
+    @apply scale-110 transition-transform;
   }
 }
 
@@ -37,7 +50,18 @@
 }
 
 @utility submit-question {
-  @apply font-bold p-2 bg-green-500 hover:bg-green-600 active:bg-green-800 rounded-xl cursor-pointer;
+  @apply font-bold p-2 bg-green-500 hover:bg-green-600 active:bg-green-800 rounded-xl cursor-pointer text-white;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@utility animate-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
 }
 
 @utility question-layer {
